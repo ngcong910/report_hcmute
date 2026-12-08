@@ -1,0 +1,20 @@
+# LaTeX build artifacts
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.log
+*.lot
+*.out
+*.pdf
+*.synctex*
+*.toc
+*.xdv
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.bak

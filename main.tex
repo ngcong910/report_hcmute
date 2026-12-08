@@ -1,0 +1,179 @@
+% !TeX program = xelatex
+\documentclass[a4paper,oneside,12pt]{extbook}
+\usepackage{fix-cm}
+\usepackage{hcmutereport}
+
+% --- CÁC GÓI THƯ VIỆN CƠ BẢN ---
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{hyperref}
+\hypersetup{
+    hidelinks
+}
+\usepackage{setspace}
+\usepackage{tocloft}
+\usepackage{pdfpages}
+\usepackage{etoolbox}
+\usepackage{rotating}
+\usepackage{indentfirst}
+\usepackage{titlesec}
+\usepackage{pifont}
+
+% Định nghĩa ký hiệu check/cross (cần gói pifont)
+\newcommand{\cmark}{\ding{51}}%
+\newcommand{\xmark}{\ding{55}}%
+
+% --- CÁC GÓI CHO BẢNG BIỂU ---
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{ragged2e}
+\usepackage{colortbl}
+\usepackage{xcolor}
+\usepackage{bigdelim}
+\usepackage{multicol}
+\usepackage{multirow}
+
+% Định nghĩa lại cột cho tabularx
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+
+% --- CÁC GÓI CHO HÌNH ẢNH & CHÚ THÍCH ---
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{adjustbox}
+
+% --- CẤU HÌNH ĐƠN VỊ ĐO LƯỜNG (SI) ---
+\usepackage{siunitx}
+\sisetup{
+    output-decimal-marker = {,},
+    table-number-alignment = center
+}
+%%========================================
+
+\newcolumntype{P}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{M}[1]{>{\centering\arraybackslash}m{#1}}
+
+% --- CỠ CHỮ CHUẨN 13PT (TIÊU ĐỀ CHƯƠNG 14PT) ---
+\makeatletter
+\renewcommand{\normalsize}{\@setfontsize\normalsize{13pt}{15.6pt}}
+\renewcommand{\small}{\@setfontsize\small{11pt}{13.2pt}}
+\makeatother
+
+\titlespacing*{\chapter}{0pt}{0pt}{18pt}
+\titleformat{\chapter}[display]
+  {\normalfont\bfseries\centering\fontsize{14pt}{17pt}\selectfont}
+  {\MakeUppercase{\chaptername}\ \thechapter}{0.5em}{\MakeUppercase}
+
+\titlespacing*{\section}{0pt}{18pt}{10pt}
+\titleformat{\section}
+  {\normalfont\bfseries\fontsize{13pt}{16pt}\selectfont}
+  {\thesection}{0.7em}{}
+
+\titlespacing*{\subsection}{0pt}{14pt}{8pt}
+\titleformat{\subsection}
+  {\normalfont\bfseries\fontsize{13pt}{16pt}\selectfont}
+  {\thesubsection}{0.7em}{}
+
+\titlespacing*{\subsubsection}{0pt}{12pt}{6pt}
+\titleformat{\subsubsection}
+  {\normalfont\bfseries\fontsize{13pt}{16pt}\selectfont}
+  {\thesubsubsection}{0.7em}{}
+
+\titlespacing*{\paragraph}{0pt}{15pt}{0pt}
+\titleformat*{\paragraph}{\fontsize{13pt}{16pt}\selectfont\bfseries}
+
+\setlength{\parskip}{0pt}
+\setlength{\parindent}{1cm}
+\emergencystretch=2em
+
+% Đánh số hình/bảng/công thức theo chương
+\renewcommand{\figurename}{Hình}
+\renewcommand{\thefigure}{\thechapter.\arabic{figure}}
+
+\renewcommand{\tablename}{Bảng}
+\renewcommand{\thetable}{\thechapter.\arabic{table}}
+
+\renewcommand{\theequation}{\thechapter.\arabic{equation}}
+\captionsetup[figure]{font=small,labelfont=bf,justification=centering,position=bottom}
+\captionsetup[table]{font=small,labelfont=bf,justification=centering,position=top}
+
+\newcolumntype{s}{>{\hsize=0.4\hsize}X}
+\newcolumntype{a}{>{\hsize=1.8\hsize}X}
+%%========================================
+
+\renewcommand{\contentsname}{Mục Lục}
+\renewcommand{\listfigurename}{Danh sách hình}
+\renewcommand{\listtablename}{Danh sách bảng}
+\renewcommand{\chaptername}{Chương}
+\renewcommand{\bibname}{TÀI LIỆU THAM KHẢO}
+
+% Bibliography style
+\bibliographystyle{IEEEtran}
+\AtBeginEnvironment{thebibliography}{\RaggedRight}
+
+% Document layout
+\thesislayout
+\setstretch{1.5}
+
+% =========================================================
+% THÔNG TIN BÁO CÁO (Chỉnh sửa tại đây khi tạo báo cáo mới)
+% =========================================================
+\cschool{TRƯỜNG ĐẠI HỌC CÔNG NGHỆ KỸ THUẬT TP. HỒ CHÍ MINH}
+\cfaculty{KHOA ĐIỆN -- ĐIỆN TỬ}
+\cdepartment{BỘ MÔN KỸ THUẬT ĐIỆN TỬ -- THÔNG TIN}
+\creporttype{BÁO CÁO MÔN HỌC}
+\ctname{TÊN ĐỀ TÀI BÁO CÁO}
+\cnganh{NGÀNH CÔNG NGHỆ KỸ THUẬT MÁY TÍNH}
+\cstudents{
+    \studentrow{Phạm Ngọc Công}{24119116}
+    % \studentrow{Thành viên 2}{XXXXXXXX}
+    % \studentrow{Thành viên 3}{XXXXXXXX}
+}
+\csSuperviseA{TS. Họ và Tên GVHD}
+\cttime{Tháng 12, 2026}
+
+\begin{document}
+
+% Trang bìa và bìa phụ (comment \subcoverpage nếu chỉ cần 1 trang bìa)
+\coverpage
+\subcoverpage
+
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\setstretch{1.5}
+\pagestyle{empty}
+
+% Phần mở đầu (đánh số trang La Mã)
+\frontmatter
+\startfrontmatter
+
+\include{chapters/frontmatter}
+
+% Mục lục và danh mục
+\tableofcontents
+\newpage
+\listoffigures
+\newpage
+\listoftables
+
+% Nội dung chính (đánh số trang Ả Rập)
+\mainmatter
+\startmainmatter
+
+\include{chapters/chapter1}
+\include{chapters/chapter2}
+\include{chapters/chapter3}
+\include{chapters/chapter4}
+
+% Tài liệu tham khảo
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{TÀI LIỆU THAM KHẢO}
+\bibliography{references}
+
+\end{document}

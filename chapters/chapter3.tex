@@ -1,0 +1,33 @@
+% ===========================================================
+% CHƯƠNG 3 - THIẾT KẾ VÀ THỰC HIỆN
+% File: chapters/chapter3.tex
+% ===========================================================
+\chapter{THIẾT KẾ VÀ THỰC HIỆN}
+\label{chap:thiet_ke}
+
+\section{Kiến trúc hệ thống}
+\label{sec:ch3_kien_truc}
+
+Mô tả chi tiết kiến trúc hệ thống, phần cứng/phần mềm, thuật toán hoặc quy trình thực hiện của đề tài.
+
+\section{Thông số thiết kế mẫu}
+\label{sec:ch3_thong_so}
+
+Bảng~\ref{tab:ch3_sample} minh họa cách trình bày bảng số liệu chuẩn với gói \texttt{tabularx} và \texttt{booktabs}.
+
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.15}
+\caption{Bảng thông số kỹ thuật mẫu.}
+\label{tab:ch3_sample}
+\begin{tabularx}{\linewidth}{@{}l X r@{}}
+\toprule
+\textbf{Hạng mục} & \textbf{Mô tả chi tiết} & \textbf{Giá trị} \\
+\midrule
+Thông số 1 & Điện áp hoạt động danh định & \SI{3.3}{\volt} \\
+Thông số 2 & Tần số xung nhịp hệ thống & \SI{100}{\mega\hertz} \\
+Thông số 3 & Sai số cho phép tối đa & $\leq \SI{1.5}{\percent}$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
