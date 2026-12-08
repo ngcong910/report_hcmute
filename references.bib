@@ -1,28 +1,38 @@
-% Tài liệu tham khảo mẫu (định dạng IEEEtran)
-% Sử dụng trong main.tex: \bibliographystyle{IEEEtran} \bibliography{references}
+% Tài liệu tham khảo mẫu (phân thành 3 nhóm bằng trường keywords: paper | book | online)
+
+@article{sample_paper,
+  author   = {Nguyễn, Văn A and Trần, Văn B},
+  title    = {Tên bài báo công trình nghiên cứu khoa học mẫu},
+  journal  = {Tên Tạp chí Khoa học Quốc tế},
+  volume   = {12},
+  number   = {3},
+  pages    = {45--56},
+  year     = {2025},
+  keywords = {paper}
+}
+
+@techreport{sample_report,
+  author      = {Lê, Văn C},
+  title       = {Báo cáo nghiên cứu ứng dụng hệ thống {IoT} trong nước},
+  institution = {Trường Đại học Công nghệ Kỹ thuật TP. Hồ Chí Minh},
+  year        = {2025},
+  keywords    = {paper}
+}
 
 @book{sample_book,
   author    = {Họ, Tên tác giả},
-  title     = {Tên Sách Tham Khảo Mẫu},
+  title     = {Giáo trình Thiết kế Hệ thống Nhúng và IoT},
   edition   = {1},
   address   = {TP. Hồ Chí Minh, Việt Nam},
-  publisher = {Nhà xuất bản Mẫu},
-  year      = {2025}
+  publisher = {Nhà xuất bản Chuyên ngành},
+  year      = {2024},
+  keywords  = {book}
 }
 
-@article{sample_article,
-  author    = {Nguyễn, Văn A and Trần, Văn B},
-  title     = {Tên bài báo khoa học mẫu},
-  journal   = {Tên Tạp chí Khoa học},
-  volume    = {10},
-  number    = {2},
-  pages     = {100--110},
-  year      = {2025}
-}
-
-@misc{sample_online,
-  author       = {{Tổ chức hoặc Tác giả}},
-  title        = {{Tên tài liệu trực tuyến mẫu}},
-  year         = {2026},
-  howpublished = {\url{https://hcmute.edu.vn}}
+@online{sample_online,
+  author   = {{HCM-UTE}},
+  title    = {{Cổng thông tin Trường Đại học Công nghệ Kỹ thuật TP. Hồ Chí Minh}},
+  year     = {2026},
+  url      = {https://hcmute.edu.vn},
+  keywords = {online}
 }

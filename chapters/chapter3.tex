@@ -1,33 +1,79 @@
 % ===========================================================
-% CHƯƠNG 3 - THIẾT KẾ VÀ THỰC HIỆN
+% CHƯƠNG 3 - THIẾT KẾ VÀ THI CÔNG MÔ HÌNH
 % File: chapters/chapter3.tex
 % ===========================================================
-\chapter{THIẾT KẾ VÀ THỰC HIỆN}
-\label{chap:thiet_ke}
+\chapter{THIẾT KẾ VÀ THI CÔNG MÔ HÌNH}
+\label{chap:thiet_ke_thi_cong}
 
-\section{Kiến trúc hệ thống}
-\label{sec:ch3_kien_truc}
+\section{Thiết kế và thi công phần cứng}
+\label{sec:ch3_phan_cung}
 
-Mô tả chi tiết kiến trúc hệ thống, phần cứng/phần mềm, thuật toán hoặc quy trình thực hiện của đề tài.
+\subsection{Ý tưởng thiết kế}
+\label{subsec:ch3_y_tuong}
 
-\section{Thông số thiết kế mẫu}
-\label{sec:ch3_thong_so}
+Trình bày ý tưởng tổng thể, yêu cầu kỹ thuật đầu vào/đầu ra và tiêu chí tối ưu hóa khi thiết kế phần cứng.
 
-Bảng~\ref{tab:ch3_sample} minh họa cách trình bày bảng số liệu chuẩn với gói \texttt{tabularx} và \texttt{booktabs}.
+\subsection{Sơ đồ khối hệ thống}
+\label{subsec:ch3_so_do_khoi}
+
+Phân tích chức năng từng khối trong sơ đồ khối hệ thống và mối liên hệ tín hiệu giữa các khối.
+
+\subsection{Sơ đồ nguyên lý}
+\label{subsec:ch3_nguyen_ly}
+
+Trình bày chi tiết sơ đồ nguyên lý kết nối vi điều khiển, khối nguồn, khối cảm biến và khối truyền thông.
+
+\subsection{Lựa chọn linh kiện}
+\label{subsec:ch3_linh_kien}
+
+Liệt kê thông số kỹ thuật chính và lý do lựa chọn các linh kiện như minh họa ở Bảng~\ref{tab:ch3_bom}.
 
 \begin{table}[htbp]
 \centering
 \small
 \renewcommand{\arraystretch}{1.15}
-\caption{Bảng thông số kỹ thuật mẫu.}
-\label{tab:ch3_sample}
-\begin{tabularx}{\linewidth}{@{}l X r@{}}
+\caption{Bảng lựa chọn linh kiện phần cứng mẫu.}
+\label{tab:ch3_bom}
+\begin{tabularx}{\linewidth}{@{}c X X c@{}}
 \toprule
-\textbf{Hạng mục} & \textbf{Mô tả chi tiết} & \textbf{Giá trị} \\
+\textbf{STT} & \textbf{Tên linh kiện} & \textbf{Thông số chính} & \textbf{Số lượng} \\
 \midrule
-Thông số 1 & Điện áp hoạt động danh định & \SI{3.3}{\volt} \\
-Thông số 2 & Tần số xung nhịp hệ thống & \SI{100}{\mega\hertz} \\
-Thông số 3 & Sai số cho phép tối đa & $\leq \SI{1.5}{\percent}$ \\
+1 & Vi điều khiển / SoC mẫu & Điện áp \SI{3.3}{\volt}, tích hợp Wi-Fi/BLE & 1 \\
+2 & Cảm biến đo lường mẫu & Chuẩn giao tiếp I2C / SPI & 1 \\
+3 & Khối nguồn ổn áp & Đầu vào \SI{5}{\volt}, đầu ra \SI{3.3}{\volt} & 1 \\
 \bottomrule
 \end{tabularx}
 \end{table}
+
+\subsection{Thiết kế mạch và thi công mô hình}
+\label{subsec:ch3_thi_cong}
+
+Mô tả quá trình thiết kế mạch in (PCB), lắp ráp, kiểm tra phần cứng và hoàn thiện mô hình vật lý.
+
+\section{Thiết kế và triển khai phần mềm}
+\label{sec:ch3_phan_mem}
+
+\subsection{Giao diện người dùng (GUI)}
+\label{subsec:ch3_gui}
+
+Giới thiệu bố cục giao diện, các màn hình giám sát/điều khiển và chức năng tương tác với người dùng.
+
+\subsection{Các công cụ và phần mềm hỗ trợ}
+\label{subsec:ch3_cong_cu}
+
+Liệt kê môi trường phát triển (IDE), ngôn ngữ lập trình, cơ sở dữ liệu, công cụ mô phỏng và thư viện sử dụng \cite{sample_online}.
+
+\subsection{Hướng dẫn sử dụng phần mềm}
+\label{subsec:ch3_huong_dan}
+
+Trình bày từng bước cài đặt, cấu hình kết nối và vận hành phần mềm cho người sử dụng.
+
+\subsection{Luồng dữ liệu và kết nối giữa các phần mềm}
+\label{subsec:ch3_luong_du_lieu}
+
+Mô tả luồng dữ liệu từ thiết bị biên qua giao thức truyền thông tới máy chủ, cơ sở dữ liệu và giao diện hiển thị.
+
+\section{Các nội dung bổ sung khác của mô hình}
+\label{sec:ch3_bo_sung}
+
+Trình bày các cơ chế bảo mật, xử lý ngoại lệ, cảnh báo hoặc mở rộng tính năng bổ sung của mô hình (nếu có).

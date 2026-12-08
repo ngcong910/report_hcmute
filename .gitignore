@@ -1,6 +1,7 @@
 # LaTeX build artifacts
 *.aux
 *.bbl
+*.bcf
 *.blg
 *.fdb_latexmk
 *.fls
@@ -9,6 +10,7 @@
 *.lot
 *.out
 *.pdf
+*.run.xml
 *.synctex*
 *.toc
 *.xdv

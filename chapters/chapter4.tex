@@ -1,20 +1,71 @@
 % ===========================================================
-% CHƯƠNG 4 - KẾT QUẢ VÀ KẾT LUẬN
+% CHƯƠNG 4 - THỰC NGHIỆM VÀ ĐÁNH GIÁ
 % File: chapters/chapter4.tex
 % ===========================================================
-\chapter{KẾT QUẢ VÀ KẾT LUẬN}
-\label{chap:ket_luan}
+\chapter{THỰC NGHIỆM VÀ ĐÁNH GIÁ}
+\label{chap:thuc_nghiem}
 
-\section{Kết quả thực nghiệm và đánh giá}
-\label{sec:ch4_ket_qua}
+\section{Mô tả môi trường thực nghiệm}
+\label{sec:ch4_moi_truong}
 
-Tổng hợp kết quả mô phỏng, đo đạc hoặc thực nghiệm đạt được. So sánh với mục tiêu ban đầu và tài liệu tham khảo liên quan \cite{sample_online}.
+Mô tả điều kiện môi trường, cấu hình thiết bị đo kiểm, thông số mạng và thiết bị tham chiếu sử dụng trong quá trình thực nghiệm.
 
-\section{Kết luận và hướng phát triển}
-\label{sec:ch4_ket_luan}
+\section{Sơ đồ và cấu hình kết nối thực nghiệm}
+\label{sec:ch4_cau_hinh}
 
-\subsection{Kết luận}
-Tóm tắt những kết quả đã hoàn thành, ưu điểm và các hạn chế còn tồn tại của đề tài.
+Trình bày sơ đồ bố trí các nút phần cứng, máy chủ thu thập dữ liệu, công cụ đo đạc và tham số cấu hình cụ thể.
 
-\subsection{Hướng phát triển}
-Đề xuất các hướng mở rộng, cải tiến hiệu năng hoặc tối ưu hóa hệ thống trong tương lai.
+\section{Kịch bản thực nghiệm và bảng thống kê kết quả thực nghiệm}
+\label{sec:ch4_kich_ban}
+
+Mô tả các kịch bản kiểm thử và tổng hợp số liệu đo đạc như mẫu trong Bảng~\ref{tab:ch4_results}.
+
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.15}
+\caption{Bảng thống kê kết quả thực nghiệm mẫu.}
+\label{tab:ch4_results}
+\begin{tabularx}{\linewidth}{@{}l X S[table-format=3.1] S[table-format=2.2]@{}}
+\toprule
+\textbf{Kịch bản} & \textbf{Điều kiện thử nghiệm} & {\textbf{Độ trễ (\si{\milli\second})}} & {\textbf{Mất gói (\si{\percent})}} \\
+\midrule
+Kịch bản 1 & Tải thấp, khoảng cách gần & 18,4 & 0,00 \\
+Kịch bản 2 & Tải trung bình, có nhiễu nền & 32,7 & 0,50 \\
+Kịch bản 3 & Tải cao, khoảng cách xa & 54,2 & 1,25 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Đánh giá kết quả theo các tiêu chí}
+\label{sec:ch4_danh_gia}
+
+\subsection{Độ chính xác của dữ liệu}
+\label{subsec:ch4_do_chinh_xac}
+
+Đánh giá sai số giữa giá trị đo từ mô hình với thiết bị chuẩn hoặc giá trị lý thuyết.
+
+\subsection{Độ tin cậy của dữ liệu}
+\label{subsec:ch4_do_tin_cay}
+
+Phân tích tính ổn định, khả năng lặp lại và tính toàn vẹn dữ liệu trong thời gian vận hành liên tục.
+
+\subsection{Thời gian lan truyền (Latency)}
+\label{subsec:ch4_latency}
+
+Thống kê và phân tích độ trễ truyền dữ liệu đầu cuối (end-to-end latency) qua từng kịch bản.
+
+\subsection{Thời gian tính toán dữ liệu}
+\label{subsec:ch4_thoi_gian_tinh_toan}
+
+Đo và đánh giá thời gian xử lý thuật toán trên vi điều khiển hoặc máy chủ.
+
+\subsection{Tỷ lệ mất gói tin (Packet Loss)}
+\label{subsec:ch4_packet_loss}
+
+Phân tích tỷ lệ mất gói tin dựa trên Công thức~\eqref{eq:ch2_packet_loss} và nguyên nhân ảnh hưởng.
+
+\subsection{Phân tích bắt gói tin (Packet Capture)}
+\label{subsec:ch4_packet_capture}
+
+Trình bày kết quả phân tích lưu lượng bằng công cụ bắt gói tin (như Wireshark) để kiểm chứng cấu trúc bản tin và giao thức hoạt động.

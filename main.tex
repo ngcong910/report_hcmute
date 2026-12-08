@@ -14,7 +14,7 @@
     hidelinks
 }
 \usepackage{setspace}
-\usepackage{tocloft}
+\usepackage[titles]{tocloft}
 \usepackage{pdfpages}
 \usepackage{etoolbox}
 \usepackage{rotating}
@@ -50,6 +50,22 @@
 \sisetup{
     output-decimal-marker = {,},
     table-number-alignment = center
+}
+
+% --- TÀI LIỆU THAM KHẢO (IEEE PHÂN NHÓM) ---
+\usepackage[backend=biber,style=ieee,sorting=none,defernumbers=true]{biblatex}
+\addbibresource{references.bib}
+
+\defbibheading{mainbib}[TÀI LIỆU THAM KHẢO]{%
+  \clearpage
+  \phantomsection
+  \chapter*{#1}%
+  \addcontentsline{toc}{chapter}{#1}%
+}
+\defbibheading{subbib}[\refname]{%
+  \phantomsection
+  \section*{#1}%
+  \addcontentsline{toc}{section}{#1}%
 }
 %%========================================
 
@@ -104,15 +120,11 @@
 \newcolumntype{a}{>{\hsize=1.8\hsize}X}
 %%========================================
 
-\renewcommand{\contentsname}{Mục Lục}
-\renewcommand{\listfigurename}{Danh sách hình}
-\renewcommand{\listtablename}{Danh sách bảng}
+\renewcommand{\contentsname}{MỤC LỤC}
+\renewcommand{\listfigurename}{DANH MỤC HÌNH ẢNH}
+\renewcommand{\listtablename}{DANH MỤC BẢNG BIỂU}
 \renewcommand{\chaptername}{Chương}
 \renewcommand{\bibname}{TÀI LIỆU THAM KHẢO}
-
-% Bibliography style
-\bibliographystyle{IEEEtran}
-\AtBeginEnvironment{thebibliography}{\RaggedRight}
 
 % Document layout
 \thesislayout
@@ -124,7 +136,7 @@
 \cschool{TRƯỜNG ĐẠI HỌC CÔNG NGHỆ KỸ THUẬT TP. HỒ CHÍ MINH}
 \cfaculty{KHOA ĐIỆN -- ĐIỆN TỬ}
 \cdepartment{BỘ MÔN KỸ THUẬT ĐIỆN TỬ -- THÔNG TIN}
-\creporttype{BÁO CÁO MÔN HỌC}
+\creporttype{BÁO CÁO NGHIÊN CỨU / ĐỒ ÁN TỐT NGHIỆP}
 \ctname{TÊN ĐỀ TÀI BÁO CÁO}
 \cnganh{NGÀNH CÔNG NGHỆ KỸ THUẬT MÁY TÍNH}
 \cstudents{
@@ -154,12 +166,19 @@
 
 \include{chapters/frontmatter}
 
-% Mục lục và danh mục
+% Mục lục và các danh mục
 \tableofcontents
-\newpage
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{DANH MỤC HÌNH ẢNH}
 \listoffigures
-\newpage
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{DANH MỤC BẢNG BIỂU}
 \listoftables
+\clearpage
+
+\include{chapters/abbreviations}
 
 % Nội dung chính (đánh số trang Ả Rập)
 \mainmatter
@@ -169,11 +188,23 @@
 \include{chapters/chapter2}
 \include{chapters/chapter3}
 \include{chapters/chapter4}
+\include{chapters/chapter5}
 
-% Tài liệu tham khảo
-\clearpage
-\phantomsection
-\addcontentsline{toc}{chapter}{TÀI LIỆU THAM KHẢO}
-\bibliography{references}
+% Tài liệu tham khảo phân nhóm
+\begingroup
+\RaggedRight
+\printbibheading[heading=mainbib, title={TÀI LIỆU THAM KHẢO}]
+\printbibliography[keyword=paper, heading=subbib, title={1. Báo cáo, công trình nghiên cứu}]
+\printbibliography[keyword=book, heading=subbib, title={2. Sách và tài liệu chuyên ngành}]
+\printbibliography[keyword=online, heading=subbib, title={3. Trích dẫn website và nguồn tài liệu tham khảo trực tuyến}]
+\endgroup
+
+% Phụ lục
+\appendix
+\renewcommand{\chaptername}{Phụ lục}
+\titleformat{\chapter}[hang]
+  {\normalfont\bfseries\centering\fontsize{14pt}{17pt}\selectfont}
+  {\chaptername\ \thechapter:\ }{0pt}{}
+\include{chapters/appendix}
 
 \end{document}

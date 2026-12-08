@@ -5,23 +5,55 @@
 \chapter{CƠ SỞ LÝ THUYẾT}
 \label{chap:co_so_ly_thuyet}
 
-\section{Khái niệm và mô hình toán học}
-\label{sec:ch2_mo_hinh}
+\section{Tổng quan về IoT (Internet of Things)}
+\label{sec:ch2_tong_quan_iot}
 
-Trình bày các khái niệm nền tảng và công thức liên quan. Ví dụ một phương trình được đánh số tự động theo chương như Công thức~\eqref{eq:ch2_sample}:
-\begin{equation}
-    y(t) = A \cdot x(t) + b.
-    \label{eq:ch2_sample}
-\end{equation}
+Trình bày khái niệm, đặc điểm cốt lõi và vai trò của Internet vạn vật (IoT) trong thu thập dữ liệu, giám sát và điều khiển tự động \cite{sample_book}.
 
-\section{Minh họa sơ đồ khối}
-\label{sec:ch2_so_do}
+\section{Kiến trúc hệ thống IoT}
+\label{sec:ch2_kien_truc_iot}
 
-Các hình ảnh minh họa đặt trong thư mục \texttt{figures/} và chèn bằng môi trường \texttt{figure} như Hình~\ref{fig:ch2_sample}. Khi viết báo cáo thực tế, chỉ cần thay đường dẫn ảnh mẫu (\texttt{hcmute\_logo.png}) bằng tệp hình của đề tài.
+Mô tả các tầng kiến trúc tiêu biểu của một hệ thống IoT (tầng cảm biến/thiết bị, tầng mạng truyền thông, tầng xử lý và tầng ứng dụng). Hình~\ref{fig:ch2_iot_arch} là vị trí minh họa sơ đồ kiến trúc (khi viết báo cáo thực tế, thay ảnh mẫu \texttt{hcmute\_logo.png} bằng hình của đề tài).
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.3\textwidth]{figures/hcmute_logo.png}
-    \caption{Hình minh họa mẫu (thay bằng sơ đồ khối hoặc hình ảnh thực tế của đề tài).}
-    \label{fig:ch2_sample}
+    \includegraphics[width=0.28\textwidth]{figures/hcmute_logo.png}
+    \caption{Hình minh họa kiến trúc hệ thống (thay bằng sơ đồ kiến trúc thực tế).}
+    \label{fig:ch2_iot_arch}
 \end{figure}
+
+\section{Các giao thức truyền thông trong IoT}
+\label{sec:ch2_giao_thuc}
+
+Phân tích đặc điểm các giao thức truyền thông phổ biến như MQTT, HTTP, CoAP hoặc truyền thông không dây tầm gần. Bảng~\ref{tab:ch2_protocols} minh họa bảng so sánh mẫu.
+
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.15}
+\caption{So sánh một số giao thức truyền thông IoT tiêu biểu.}
+\label{tab:ch2_protocols}
+\begin{tabularx}{\linewidth}{@{}l X c c@{}}
+\toprule
+\textbf{Giao thức} & \textbf{Mô hình truyền thông} & \textbf{Giao vận} & \textbf{Chi phí gói tin} \\
+\midrule
+MQTT & Publish / Subscribe & TCP & Thấp \\
+HTTP/REST & Request / Response & TCP & Cao \\
+CoAP & Request / Response & UDP & Rất thấp \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Ứng dụng của IoT trong thực tế}
+\label{sec:ch2_ung_dung}
+
+Tổng hợp các lĩnh vực ứng dụng tiêu biểu như nhà thông minh, nông nghiệp chính xác, công nghiệp 4.0, y tế và giám sát môi trường.
+
+\section{Cơ sở toán học phục vụ tính toán thông số, phân tích và đánh giá}
+\label{sec:ch2_toan_hoc}
+
+Trình bày các công thức tính toán sai số, độ trễ lan truyền, tỷ lệ mất gói hoặc mô hình xử lý tín hiệu. Ví dụ Công thức~\eqref{eq:ch2_packet_loss} tính tỷ lệ mất gói tin:
+\begin{equation}
+    P_{\mathrm{loss}} = \frac{N_{\mathrm{tx}} - N_{\mathrm{rx}}}{N_{\mathrm{tx}}} \times \SI{100}{\percent}.
+    \label{eq:ch2_packet_loss}
+\end{equation}
